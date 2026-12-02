@@ -18,22 +18,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Set up environment variables
-        run: |
-          echo "NODE_ENV=${{ vars.DEV_NODE_ENV }}" >> .env
-          echo "PORT=${{ vars.DEV_PORT }}" >> .env
-
       - name: Enable buildx
         run: |
-          sudo docker buildx create --use
+          docker buildx create --use
 
       - name: Build docker
         run: |
-          sudo docker buildx build -t ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} --platform linux/arm/v8 --output type=docker .
+          docker buildx build \
+            -t ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} \
+            --platform linux/arm/v8 --output type=docker .
       #  --platform linux/amd64,linux/arm64,linux/arm/v8
       - name: Show images
         run: |
-          sudo docker images
+          docker images
 
       - name: Save image
         run: |
@@ -42,7 +39,7 @@ jobs:
       - name: Save secret key
         run: |
           echo "${{ secrets.DEV_AWS_SSH }}" > ssh-key.pem
-          sudo chmod 400 ssh-key.pem
+          chmod 400 ssh-key.pem
 
       - name: Copy image
         run: |
@@ -51,9 +48,9 @@ jobs:
       - name: Start image
         run: |
           ssh -i ssh-key.pem -o "StrictHostKeyChecking no" ${{ env.HOST }} ' \
-          sudo docker load -i '${{ env.IMAGE_NAME }}'.tar; \
-          sudo docker stop '${{ env.IMAGE_NAME }}' || true; \
-          sudo docker run --log-driver json-file --log-opt max-size=10m --log-opt max-file=1 -d --restart always \
+          docker load -i '${{ env.IMAGE_NAME }}'.tar; \
+          docker stop '${{ env.IMAGE_NAME }}' || true; \
+          docker run --log-driver json-file --log-opt max-size=10m --log-opt max-file=1 -d --restart always \
           -p '${{ vars.DEV_PORT }}':'${{ vars.DEV_PORT }}' --name '${{ env.IMAGE_NAME }}'-new '${{ env.IMAGE_NAME }}':'${{ env.IMAGE_TAG }}'; \
-          sudo docker rm '${{ env.IMAGE_NAME }}' || true; sudo docker rmi $(sudo docker images -q) || true; \
-          sudo docker rename '${{ env.IMAGE_NAME }}'-new '${{ env.IMAGE_NAME }}'; rm '${{ env.IMAGE_NAME }}'-'${{ env.IMAGE_TAG }}'.tar'
+          docker rm '${{ env.IMAGE_NAME }}' || true; docker rmi $(docker images -q) || true; \
+          docker rename '${{ env.IMAGE_NAME }}'-new '${{ env.IMAGE_NAME }}'; rm '${{ env.IMAGE_NAME }}'-'${{ env.IMAGE_TAG }}'.tar'

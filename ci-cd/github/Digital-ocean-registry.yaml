@@ -12,7 +12,6 @@ jobs:
     env:
       IMAGE_NAME: "duck-prod-backend"
       IMAGE_TAG: ${{ github.ref_name }}
-      DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
       REGISTRY: registry.digitalocean.com/${{ vars.PROD_REGISTRY }}
 
     steps:
@@ -21,6 +20,8 @@ jobs:
 
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
+        env:
+          DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
         with:
           token: ${{ env.DIGITALOCEAN_ACCESS_TOKEN }}
 
