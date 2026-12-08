@@ -1,13 +1,10 @@
 <clickhouse>
 
-    <!-- Internal ClickHouse logging -->
+    <!-- Console logging (Docker stdout/stderr) -->
     <logger>
         <level>information</level>
-        <size>100M</size>
-        <count>5</count>
-        
-        <log remove="remove"/>
-        <errorlog remove="remove"/>
+        <log remove="1"/>
+        <errorlog remove="1"/>
         <console>1</console>
         <console_log_level>information</console_log_level>
     </logger>
@@ -21,5 +18,40 @@
         <events>true</events>
         <errors>true</errors>
     </prometheus>
+
+    <!-- Disable profiling logs -->
+    <trace_log remove="1"/>
+    <processors_profile_log remove="1"/>
+    <query_thread_log remove="1"/>
+    <query_views_log remove="1"/>
+
+    <!-- Disable historical metrics logs -->
+    <metric_log remove="1"/>
+    <asynchronous_metric_log remove="1"/>
+    <query_metric_log remove="1"/>
+
+    <!-- Disable internal text logs -->
+    <text_log remove="1"/>
+
+    <!-- System logs retention -->
+    <query_log>
+        <ttl>event_time + INTERVAL 30 DAY DELETE</ttl>
+    </query_log>
+
+    <part_log>
+        <ttl>event_time + INTERVAL 7 DAY DELETE</ttl>
+    </part_log>
+
+    <asynchronous_insert_log>
+        <ttl>event_time + INTERVAL 7 DAY DELETE</ttl>
+    </asynchronous_insert_log>
+
+    <background_schedule_pool_log>
+        <ttl>event_time + INTERVAL 3 DAY DELETE</ttl>
+    </background_schedule_pool_log>
+
+    <error_log>
+        <ttl>event_time + INTERVAL 7 DAY DELETE</ttl>
+    </error_log>
 
 </clickhouse>

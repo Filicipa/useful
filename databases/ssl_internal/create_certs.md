@@ -149,6 +149,7 @@ hostssl all             all             all                     scram-sha-256
 #### redis.conf
 ```conf
 bind 0.0.0.0
+# If password is set
 protected-mode yes
 
 port 0
@@ -164,6 +165,7 @@ tls-protocols "TLSv1.2 TLSv1.3"
 #### valkey.conf
 ```conf
 bind 0.0.0.0
+# If password is set
 protected-mode yes
 
 port 0
