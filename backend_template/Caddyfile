@@ -1,7 +1,7 @@
-#{
-#    metrics
-#    debug
-#}
+{
+   metrics
+   debug
+}
 
 :2019 {
 	metrics /metrics
