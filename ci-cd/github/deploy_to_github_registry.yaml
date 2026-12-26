@@ -41,7 +41,7 @@ jobs:
       - name: Setup SSH key
         run: |
           echo "${{ env.SSH_KEY }}" > ssh-key.pem
-          sudo chmod 400 ssh-key.pem
+          chmod 400 ssh-key.pem
 
       - name: Start image
         run: |
@@ -49,7 +49,7 @@ jobs:
           echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u '${{ env.ghcr_user }}' --password-stdin; \
           docker pull '${{ env.IMAGE_NAME }}':latest && \
           docker compose -f ~/backend/docker-compose.yaml up -d; \
-          sudo docker image prune -af'
+          docker image prune -af'
 
       - name: Delete old packages
         uses: actions/delete-package-versions@v5

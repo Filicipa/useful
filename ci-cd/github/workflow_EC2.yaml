@@ -48,9 +48,9 @@ jobs:
       - name: Start image
         run: |
           ssh -i ssh-key.pem -o StrictHostKeyChecking=no ${{ env.HOST }} ' \
-          sudo docker load -i '${{ env.IMAGE_NAME }}'.tar && \
-          sudo docker stop '${{ env.IMAGE_NAME }}' ; \
-          sudo docker run -d --restart always -p '${{ vars.PORT }}':'${{ vars.PORT }}' \
+          docker load -i '${{ env.IMAGE_NAME }}'.tar && \
+          docker stop '${{ env.IMAGE_NAME }}' ; \
+          docker run -d --restart always -p '${{ vars.PORT }}':'${{ vars.PORT }}' \
           -e DATABASE_URL='${{ secrets.DATABASE_URL }}' \
           -e HASHER_IV='${{ secrets.HASHER_IV}}' \
           -e HASHER_SECRET_KEY='${{ secrets.HASHER_SECRET_KEY }}' \
@@ -63,6 +63,6 @@ jobs:
           -e PORT='${{ vars.PORT }}' \
           --network weway \
           --name '${{ env.IMAGE_NAME }}'-new '${{ env.IMAGE_NAME }}':'${{ env.IMAGE_TAG }}' && \
-          sudo docker rm '${{ env.IMAGE_NAME }}' && sudo docker rmi $(sudo docker images -q); \
-          sudo docker rename '${{ env.IMAGE_NAME }}'-new '${{ env.IMAGE_NAME }}' && \
+          docker rm '${{ env.IMAGE_NAME }}' && sudo docker rmi $(sudo docker images -q); \
+          docker rename '${{ env.IMAGE_NAME }}'-new '${{ env.IMAGE_NAME }}' && \
           rm '${{ env.IMAGE_NAME }}'.tar'

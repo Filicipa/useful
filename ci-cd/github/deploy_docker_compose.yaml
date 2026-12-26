@@ -51,6 +51,6 @@ jobs:
       - name: Start image
         run: |
           ssh -i ssh-key.pem -o StrictHostKeyChecking=no ${{ env.HOST }} ' \
-          sudo docker load -i '${{ env.IMAGE_NAME }}'.tar && \
-          sudo docker compose -f backend/compose.yaml up -d && \
-          sudo docker image prune -af'
+          docker load -i '${{ env.IMAGE_NAME }}'.tar && \
+          docker compose -f backend/compose.yaml up -d && \
+          docker image prune -af'
